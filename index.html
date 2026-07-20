@@ -5,17 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculadora Rosa</title>
 <style>
-body {
-  margin: 0 auto;
-  text-align: center;
-  font-size: 23px;
+/* Remove margens e garante fundo transparente para sumir com a caixa branca */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
   font-family: monospace;
 }
 
 .calculator {
   display: inline-block;
   background: white;
-  margin: 1% 0;
   color: black;
   border: 3px solid #000000;
   border-radius: 5px;
@@ -42,7 +46,7 @@ body {
   cursor: pointer;
   transition: opacity 0.15s ease;
   user-select: none;
-  -webkit-user-select: none; /* Evita selecionar o texto no celular ao segurar */
+  -webkit-user-select: none;
 }
 
 .screen-container:active {
@@ -149,7 +153,6 @@ body {
 <body>
 <div id="main">
   <div class="calculator">
-    <!-- Removido o onclick simples para gerenciar o clique longo no script -->
     <div class="screen-container" id="screen-click">
       <div id="screen"></div>
       <div id="preview"></div>
@@ -227,9 +230,8 @@ Array.prototype.forEach.call(buttons, function(button) {
   });
 });
 
-// LÓGICA DE APERTAR E SEGURAR (LONG PRESS)
 let timerCliqueLongo;
-const tempoNecessario = 600; // Milissegundos segurando a tela
+const tempoNecessario = 600;
 
 function iniciarContagem() {
   timerCliqueLongo = setTimeout(copiarTexto, tempoNecessario);
@@ -239,11 +241,9 @@ function cancelarContagem() {
   clearTimeout(timerCliqueLongo);
 }
 
-// Eventos para Computador e Celular
 screenContainer.addEventListener("mousedown", iniciarContagem);
 screenContainer.addEventListener("mouseup", cancelarContagem);
 screenContainer.addEventListener("mouseleave", cancelarContagem);
-
 screenContainer.addEventListener("touchstart", iniciarContagem, { passive: true });
 screenContainer.addEventListener("touchend", cancelarContagem);
 screenContainer.addEventListener("touchcancel", cancelarContagem);
@@ -253,15 +253,10 @@ function copiarTexto() {
   if (textoParaCopiar === "" || textoParaCopiar === "Erro") return;
 
   navigator.clipboard.writeText(textoParaCopiar).then(function() {
-    // Vibra de leve o celular se disponível
     if (navigator.vibrate) navigator.vibrate(40);
-
     let previewAntigo = preview.textContent;
-    
-    // ATUALIZADO: Mostra o aviso em Rosa (#f06292)
     preview.style.color = "#f06292"; 
     preview.textContent = "Copiado!";
-    
     setTimeout(function() {
       preview.style.color = "#888";
       preview.textContent = previewAntigo;
@@ -284,7 +279,6 @@ function alternarParenteses() {
   } else {
     display.textContent += "(";
   }
-
   atualizarPreview();
   ajustarFonteVisor();
 }
@@ -298,7 +292,6 @@ function formatarResultado(numero) {
   if (typeof numero === 'number') {
     let numeroLimpo = parseFloat(numero.toFixed(12));
     let str = numeroLimpo.toString();
-    
     if (str.includes('.')) {
       let casasDecimais = str.split('.')[1].length;
       if (casasDecimais > 4) {
@@ -323,9 +316,7 @@ function atualizarPreview() {
     preview.textContent = "";
     return;
   }
-
   let expressaoProcessada = prepararExpressao(expressao);
-
   try {
     let resultado = eval(expressaoProcessada);
     if (resultado !== undefined && !Number.isNaN(resultado) && isFinite(resultado)) {
@@ -352,9 +343,7 @@ function ajustarFonteVisor() {
 function equals() {
   let valorParaCalcular = display.textContent;
   if (valorParaCalcular === "" || valorParaCalcular === "Erro") return;
-
   let valorProcessado = prepararExpressao(valorParaCalcular);
-
   try {
     let rawResult = eval(valorProcessado);
     display.textContent = formatarResultado(rawResult);
@@ -395,3 +384,4 @@ function squareRoot() {
 </script>
 </body>
 </html>
+
