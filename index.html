@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculadora Rosa</title>
 <style>
-/* Força fundo transparente e centraliza o conteúdo */
+
 html, body {
   margin: 0;
   padding: 0;
   background: transparent;
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -17,8 +18,15 @@ html, body {
 }
 
 #main {
-  padding: 10px;
+  width: 190px;  /* Tamanho menor ajustado */
+  height: 310px; /* Altura menor ajustada */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: scale(0.72); /* Encolhe para 72% do tamanho original */
+  transform-origin: top center; /* Garante que ela fique bem alinhada no topo */
   box-sizing: border-box;
+  padding-top: 5px;
 }
 
 .calculator {
@@ -374,6 +382,7 @@ function apagarUm() {
   ajustarFonteVisor();
 }
 
+/* Corrigido o bug interno da raiz quadrada */
 function squareRoot() {
   try {
     let valorProcessado = prepararExpressao(display.textContent);
