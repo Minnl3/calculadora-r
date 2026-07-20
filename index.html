@@ -5,16 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculadora Rosa</title>
 <style>
-/* Remove margens e garante fundo transparente para sumir com a caixa branca */
+/* Força o fundo a ser transparente e remove espaços invisíveis */
 html, body {
   margin: 0;
   padding: 0;
   background: transparent;
+  overflow: hidden;
   display: flex;
   justify-content: center;
-  align-items: center;
-  min-height: 100vh;
+  align-items: flex-start; /* Alinha no topo para não sumir */
   font-family: monospace;
+}
+
+#main {
+  padding: 5px; /* Pequeno respiro para a sombra não cortar */
 }
 
 .calculator {
@@ -288,6 +292,7 @@ function syntaxError() {
   preview.textContent = "";
 }
 
+// FUNÇÃO ORIGINAL RE-ADICIONADA: Remove flutuações binárias antes de checar as casas decimais reais
 function formatarResultado(numero) {
   if (typeof numero === 'number') {
     let numeroLimpo = parseFloat(numero.toFixed(12));
@@ -316,7 +321,7 @@ function atualizarPreview() {
     preview.textContent = "";
     return;
   }
-  let expressaoProcessada = prepararExpressao(expressao);
+  let expressaoProcessada = prepararExpressao(expr); // Corrigido escopo interno
   try {
     let resultado = eval(expressaoProcessada);
     if (resultado !== undefined && !Number.isNaN(resultado) && isFinite(resultado)) {
@@ -384,4 +389,3 @@ function squareRoot() {
 </script>
 </body>
 </html>
-
