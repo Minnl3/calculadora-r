@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Rosa</title>
+<style>
+body {
+  margin: 0 auto;
+  text-align: center;
+  font-size: 23px;
+  font-family: monospace;
+}
+
+.calculator {
+  display: inline-block;
+  background: white;
+  margin: 1% 0;
+  color: black;
+  border: 3px solid #000000;
+  border-radius: 5px;
+  box-shadow: 2px 2px 1px 0px #000000;
+  width: 250px;
+  box-sizing: border-box;
+  padding: 10px;
+}
+
+.screen-container {
+  border: 3px solid #000000;
+  border-radius: 5px;
+  min-height: 95px;
+  margin-bottom: 15px;
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  font-family: monospace;
+  text-align: right;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none; /* Evita selecionar o texto no celular ao segurar */
+}
+
+.screen-container:active {
+  opacity: 0.7;
+}
+
+#screen {
+  color: #fff;
+  width: 100%;
+  text-align: right;
+  font-size: 24px;
+  font-family: monospace;
+  white-space: normal;
+  word-break: break-all;
+  overflow: hidden;
+  line-height: 1.2;
+  margin-bottom: 5px;
+  box-sizing: border-box;
+}
+
+#preview {
+  color: #888;
+  font-size: 18px;
+  min-height: 22px;
+  line-height: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: monospace;
+  box-sizing: border-box;
+  transition: color 0.2s ease;
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.calculator .button {
+  font-size: x-large;
+  height: 2em;
+  border-radius: 15%;
+  border: 0.08em solid #000;
+  font-family: monospace;
+  background: white;
+  box-shadow: 0.03em 0.03em 0.01em 0px #000000;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.calculator .accent {
+  background: #f8bbd0;
+}
+
+.calculator button:hover {
+  background: #f48fb1;
+  color: #000000;
+  transform: scale(0.9);
+  border-radius: 20%;
+}
+
+.calculator #clean:hover, #backspace:hover {
+  background: rgb(0, 0, 0)!important;
+  color: #ffffff;
+  transform: scale(0.9);
+  border-radius: 20%;
+}
+
+.calculator button:focus,
+#clean:focus,
+#backspace:focus {
+  outline: none;
+}
+
+.button:active {
+  background: rgb(0, 0, 0);
+  color: #ffffff;
+  transform: scale(0.8);
+}
+
+#clean, #backspace {
+  background: rgb(27, 27, 27);
+  color: #ffffff;
+  font-size: 20px !important; 
+}
+
+.empty-space {
+  grid-column: span 2;
+}
+
+#equal {
+  grid-column: span 2;
+  background: #f06292;
+  color: white;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<div id="main">
+  <div class="calculator">
+    <!-- Removido o onclick simples para gerenciar o clique longo no script -->
+    <div class="screen-container" id="screen-click">
+      <div id="screen"></div>
+      <div id="preview"></div>
+    </div>
+
+    <div class="rows">
+      <!-- Linha 1 -->
+      <button class="button accent">-</button>
+      <div class="empty-space"></div>
+      <button class="button" id="backspace">DEL</button>
+      <button class="button" id="clean">AC</button>
+      
+      <!-- Linha 2 -->
+      <button class="button accent">√</button>
+      <button class="button">7</button>
+      <button class="button">8</button>
+      <button class="button">9</button>
+      <button class="button accent">/</button>
+      
+      <!-- Linha 3 -->
+      <button class="button accent">x^</button>
+      <button class="button">4</button>
+      <button class="button">5</button>
+      <button class="button">6</button>
+      <button class="button accent">*</button>
+      
+      <!-- Linha 4 -->
+      <button class="button accent">%</button>
+      <button class="button">1</button>
+      <button class="button">2</button>
+      <button class="button">3</button>
+      <button class="button accent">+</button>
+      
+      <!-- Linha 5 -->
+      <button class="button accent">()</button>
+      <button class="button accent">.</button>
+      <button class="button">0</button>
+      <button class="button accent" id="equal">=</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var display = document.getElementById("screen");
+var preview = document.getElementById("preview");
+var buttons = document.getElementsByClassName("button");
+var screenContainer = document.getElementById("screen-click");
+
+display.textContent = "";
+preview.textContent = "";
+
+Array.prototype.forEach.call(buttons, function(button) {
+  button.addEventListener("click", function() {
+    var action = button.textContent;
+
+    if (action === "=") {
+      equals();
+    } else if (action === "AC") {
+      clear();
+    } else if (action === "DEL") {
+      apagarUm();
+    } else if (action === "()") {
+      alternarParenteses();
+    } else if (action === "√") {
+      squareRoot();
+    } else if (action === "x^") {
+      display.textContent += "^";
+      atualizarPreview();
+      ajustarFonteVisor();
+    } else {
+      display.textContent += action;
+      atualizarPreview();
+      ajustarFonteVisor();
+    }
+  });
+});
+
+// LÓGICA DE APERTAR E SEGURAR (LONG PRESS)
+let timerCliqueLongo;
+const tempoNecessario = 600; // Milissegundos segurando a tela
+
+function iniciarContagem() {
+  timerCliqueLongo = setTimeout(copiarTexto, tempoNecessario);
+}
+
+function cancelarContagem() {
+  clearTimeout(timerCliqueLongo);
+}
+
+// Eventos para Computador e Celular
+screenContainer.addEventListener("mousedown", iniciarContagem);
+screenContainer.addEventListener("mouseup", cancelarContagem);
+screenContainer.addEventListener("mouseleave", cancelarContagem);
+
+screenContainer.addEventListener("touchstart", iniciarContagem, { passive: true });
+screenContainer.addEventListener("touchend", cancelarContagem);
+screenContainer.addEventListener("touchcancel", cancelarContagem);
+
+function copiarTexto() {
+  let textoParaCopiar = display.textContent;
+  if (textoParaCopiar === "" || textoParaCopiar === "Erro") return;
+
+  navigator.clipboard.writeText(textoParaCopiar).then(function() {
+    // Vibra de leve o celular se disponível
+    if (navigator.vibrate) navigator.vibrate(40);
+
+    let previewAntigo = preview.textContent;
+    
+    // ATUALIZADO: Mostra o aviso em Rosa (#f06292)
+    preview.style.color = "#f06292"; 
+    preview.textContent = "Copiado!";
+    
+    setTimeout(function() {
+      preview.style.color = "#888";
+      preview.textContent = previewAntigo;
+    }, 1200);
+  }).catch(function(err) {
+    console.error("Erro ao copiar: ", err);
+  });
+}
+
+function alternarParenteses() {
+  let expressao = display.textContent;
+  let abertos = (expressao.match(/\(/g) || []).length;
+  let fechados = (expressao.match(/\)/g) || []).length;
+  let ultimoCaractere = expressao.slice(-1);
+
+  if (expressao === "" || ["+", "-", "*", "/", "^", "("].includes(ultimoCaractere)) {
+    display.textContent += "(";
+  } else if (abertos > fechados) {
+    display.textContent += ")";
+  } else {
+    display.textContent += "(";
+  }
+
+  atualizarPreview();
+  ajustarFonteVisor();
+}
+
+function syntaxError() {
+  display.textContent = "Erro";
+  preview.textContent = "";
+}
+
+function formatarResultado(numero) {
+  if (typeof numero === 'number') {
+    let numeroLimpo = parseFloat(numero.toFixed(12));
+    let str = numeroLimpo.toString();
+    
+    if (str.includes('.')) {
+      let casasDecimais = str.split('.')[1].length;
+      if (casasDecimais > 4) {
+        return numeroLimpo.toExponential(4);
+      }
+    }
+    return numeroLimpo;
+  }
+  return numero;
+}
+
+function prepararExpressao(expr) {
+  let processada = expr.replace(/,/g, ".");
+  processada = processada.replace(/([0-9.]+)\s*%/g, "($1/100)");
+  processada = processada.replace(/\^/g, "**");
+  return processada;
+}
+
+function atualizarPreview() {
+  let expressao = display.textContent;
+  if (expressao === "" || expressao === "Erro") {
+    preview.textContent = "";
+    return;
+  }
+
+  let expressaoProcessada = prepararExpressao(expressao);
+
+  try {
+    let resultado = eval(expressaoProcessada);
+    if (resultado !== undefined && !Number.isNaN(resultado) && isFinite(resultado)) {
+      preview.textContent = "= " + formatarResultado(resultado);
+    } else {
+      preview.textContent = "";
+    }
+  } catch (e) {
+    preview.textContent = "";
+  }
+}
+
+function ajustarFonteVisor() {
+  let comprimento = display.textContent.length;
+  if (comprimento > 25) {
+    display.style.fontSize = "16px";
+  } else if (comprimento > 14) {
+    display.style.fontSize = "20px";
+  } else {
+    display.style.fontSize = "24px";
+  }
+}
+
+function equals() {
+  let valorParaCalcular = display.textContent;
+  if (valorParaCalcular === "" || valorParaCalcular === "Erro") return;
+
+  let valorProcessado = prepararExpressao(valorParaCalcular);
+
+  try {
+    let rawResult = eval(valorProcessado);
+    display.textContent = formatarResultado(rawResult);
+    preview.textContent = "";
+    ajustarFonteVisor();
+  } catch (e) {
+    syntaxError();
+  }
+}
+
+function clear() {
+  display.textContent = "";
+  preview.textContent = "";
+  ajustarFonteVisor();
+}
+
+function apagarUm() {
+  if (display.textContent === "Erro") {
+    clear();
+    return;
+  }
+  display.textContent = display.textContent.slice(0, -1);
+  atualizarPreview();
+  ajustarFonteVisor();
+}
+
+function squareRoot() {
+  try {
+    let valorProcessado = prepararExpressao(display.textContent);
+    let result = eval(valorProcessado);
+    display.textContent = formatarResultado(Math.sqrt(result));
+    preview.textContent = "";
+    ajustarFonteVisor();
+  } catch (e) {
+    syntaxError();
+  }
+}
+</script>
+</body>
+</html>
