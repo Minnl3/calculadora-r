@@ -10,107 +10,93 @@ html, body {
   margin: 0;
   padding: 0;
   background: transparent;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  font-family: monospace;
-}
-
-#main {
-  width: 190px;  /* Tamanho menor ajustado */
-  height: 310px; /* Altura menor ajustada */
+  width: 100%;
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  transform: scale(0.72); /* Encolhe para 72% do tamanho original */
-  transform-origin: top center; /* Garante que ela fique bem alinhada no topo */
+  font-family: monospace;
+  overflow: hidden;
+}
+
+#main {
+  width: 100%;
+  height: 100%;
+  max-width: 280px;  /* Não deixa ela esticar demais para os lados */
+  max-height: 380px; /* Não deixa ela esticar demais para baixo */
+  padding: 5px;
   box-sizing: border-box;
-  padding-top: 5px;
+  display: flex;
 }
 
 .calculator {
-  display: inline-block;
+  width: 100%;
+  height: 100%;
   background: white;
   color: black;
   border: 3px solid #000000;
-  border-radius: 5px;
-  box-shadow: 2px 2px 1px 0px #000000;
-  width: 250px;
+  border-radius: 6px;
+  box-shadow: 2px 2px 0px 0px #000000;
   box-sizing: border-box;
-  padding: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
 }
 
+/* Visor flexível */
 .screen-container {
   border: 3px solid #000000;
-  border-radius: 5px;
-  min-height: 95px;
-  margin-bottom: 15px;
+  border-radius: 4px;
+  flex: 0 0 75px; /* Altura fixa para o visor não achatar */
+  margin-bottom: 8px;
   background-color: #000;
   color: #fff;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-sizing: border-box;
-  padding: 8px 10px;
+  padding: 6px 8px;
   font-family: monospace;
   text-align: right;
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.screen-container:active {
-  opacity: 0.7;
 }
 
 #screen {
   color: #fff;
   width: 100%;
   text-align: right;
-  font-size: 24px;
-  font-family: monospace;
-  white-space: normal;
-  word-break: break-all;
+  font-size: 18px;
   overflow: hidden;
-  line-height: 1.2;
-  margin-bottom: 5px;
-  box-sizing: border-box;
 }
 
 #preview {
   color: #888;
-  font-size: 18px;
-  min-height: 22px;
-  line-height: 22px;
-  white-space: nowrap;
-  overflow: hidden;
-  font-family: monospace;
-  box-sizing: border-box;
-  transition: color 0.2s ease;
+  font-size: 14px;
+  min-height: 16px;
 }
 
+/* O Grid agora preenche o resto do espaço disponível */
 .rows {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 5px;
+  grid-template-rows: repeat(5, 1fr);
+  gap: 4px;
+  flex: 1; /* Preenche o resto da altura vertical */
 }
 
 .calculator .button {
-  font-size: x-large;
-  height: 2em;
-  border-radius: 15%;
-  border: 0.08em solid #000;
+  font-size: 16px;
+  font-weight: bold;
+  height: 100%; /* Faz o botão esticar conforme a altura do bloco */
+  border-radius: 6px;
+  border: 2px solid #000;
   font-family: monospace;
   background: white;
-  box-shadow: 0.03em 0.03em 0.01em 0px #000000;
+  box-shadow: 1px 1px 0px 0px #000000;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  width: 100%;
   box-sizing: border-box;
 }
 
@@ -120,34 +106,12 @@ html, body {
 
 .calculator button:hover {
   background: #f48fb1;
-  color: #000000;
-  transform: scale(0.9);
-  border-radius: 20%;
-}
-
-.calculator #clean:hover, #backspace:hover {
-  background: rgb(0, 0, 0)!important;
-  color: #ffffff;
-  transform: scale(0.9);
-  border-radius: 20%;
-}
-
-.calculator button:focus,
-#clean:focus,
-#backspace:focus {
-  outline: none;
-}
-
-.button:active {
-  background: rgb(0, 0, 0);
-  color: #ffffff;
-  transform: scale(0.8);
 }
 
 #clean, #backspace {
   background: rgb(27, 27, 27);
   color: #ffffff;
-  font-size: 20px !important; 
+  font-size: 12px !important; 
 }
 
 .empty-space {
@@ -158,7 +122,6 @@ html, body {
   grid-column: span 2;
   background: #f06292;
   color: white;
-  border-radius: 8px;
 }
 </style>
 </head>
@@ -171,34 +134,29 @@ html, body {
     </div>
 
     <div class="rows">
-      <!-- Linha 1 -->
       <button class="button accent">-</button>
       <div class="empty-space"></div>
       <button class="button" id="backspace">DEL</button>
       <button class="button" id="clean">AC</button>
       
-      <!-- Linha 2 -->
       <button class="button accent">√</button>
       <button class="button">7</button>
       <button class="button">8</button>
       <button class="button">9</button>
       <button class="button accent">/</button>
       
-      <!-- Linha 3 -->
       <button class="button accent">x^</button>
       <button class="button">4</button>
       <button class="button">5</button>
       <button class="button">6</button>
       <button class="button accent">*</button>
       
-      <!-- Linha 4 -->
       <button class="button accent">%</button>
       <button class="button">1</button>
       <button class="button">2</button>
       <button class="button">3</button>
       <button class="button accent">+</button>
       
-      <!-- Linha 5 -->
       <button class="button accent">()</button>
       <button class="button accent">.</button>
       <button class="button">0</button>
@@ -211,94 +169,33 @@ html, body {
 var display = document.getElementById("screen");
 var preview = document.getElementById("preview");
 var buttons = document.getElementsByClassName("button");
-var screenContainer = document.getElementById("screen-click");
-
-display.textContent = "";
-preview.textContent = "";
+display.textContent = ""; preview.textContent = "";
 
 Array.prototype.forEach.call(buttons, function(button) {
   button.addEventListener("click", function() {
     var action = button.textContent;
-
-    if (action === "=") {
-      equals();
-    } else if (action === "AC") {
-      clear();
-    } else if (action === "DEL") {
-      apagarUm();
-    } else if (action === "()") {
-      alternarParenteses();
-    } else if (action === "√") {
-      squareRoot();
-    } else if (action === "x^") {
-      display.textContent += "^";
-      atualizarPreview();
-      ajustarFonteVisor();
-    } else {
-      display.textContent += action;
-      atualizarPreview();
-      ajustarFonteVisor();
-    }
+    if (action === "=") { equals(); } 
+    else if (action === "AC") { clear(); } 
+    else if (action === "DEL") { apagarUm(); } 
+    else if (action === "()") { alternarParenteses(); } 
+    else if (action === "√") { squareRoot(); } 
+    else if (action === "x^") { display.textContent += "^"; atualizarPreview(); } 
+    else { display.textContent += action; atualizarPreview(); }
   });
 });
-
-let timerCliqueLongo;
-const tempoNecessario = 600;
-
-function iniciarContagem() {
-  timerCliqueLongo = setTimeout(copiarTexto, tempoNecessario);
-}
-
-function cancelarContagem() {
-  clearTimeout(timerCliqueLongo);
-}
-
-screenContainer.addEventListener("mousedown", iniciarContagem);
-screenContainer.addEventListener("mouseup", cancelarContagem);
-screenContainer.addEventListener("mouseleave", cancelarContagem);
-screenContainer.addEventListener("touchstart", iniciarContagem, { passive: true });
-screenContainer.addEventListener("touchend", cancelarContagem);
-screenContainer.addEventListener("touchcancel", cancelarContagem);
-
-function copiarTexto() {
-  let textoParaCopiar = display.textContent;
-  if (textoParaCopiar === "" || textoParaCopiar === "Erro") return;
-
-  navigator.clipboard.writeText(textoParaCopiar).then(function() {
-    if (navigator.vibrate) navigator.vibrate(40);
-    let previewAntigo = preview.textContent;
-    preview.style.color = "#f06292"; 
-    preview.textContent = "Copiado!";
-    setTimeout(function() {
-      preview.style.color = "#888";
-      preview.textContent = previewAntigo;
-    }, 1200);
-  }).catch(function(err) {
-    console.error("Erro ao copiar: ", err);
-  });
-}
 
 function alternarParenteses() {
   let expressao = display.textContent;
   let abertos = (expressao.match(/\(/g) || []).length;
   let fechados = (expressao.match(/\)/g) || []).length;
   let ultimoCaractere = expressao.slice(-1);
-
-  if (expressao === "" || ["+", "-", "*", "/", "^", "("].includes(ultimoCaractere)) {
-    display.textContent += "(";
-  } else if (abertos > fechados) {
-    display.textContent += ")";
-  } else {
-    display.textContent += "(";
-  }
+  if (expressao === "" || ["+", "-", "*", "/", "^", "("].includes(ultimoCaractere)) { display.textContent += "("; } 
+  else if (abertos > fechados) { display.textContent += ")"; } 
+  else { display.textContent += "("; }
   atualizarPreview();
-  ajustarFonteVisor();
 }
 
-function syntaxError() {
-  display.textContent = "Erro";
-  preview.textContent = "";
-}
+function syntaxError() { display.textContent = "Erro"; preview.textContent = ""; }
 
 function formatarResultado(numero) {
   if (typeof numero === 'number') {
@@ -306,9 +203,7 @@ function formatarResultado(numero) {
     let str = numeroLimpo.toString();
     if (str.includes('.')) {
       let casasDecimais = str.split('.')[1].length;
-      if (casasDecimais > 4) {
-        return numeroLimpo.toExponential(4);
-      }
+      if (casasDecimais > 4) { return numeroLimpo.toExponential(4); }
     }
     return numeroLimpo;
   }
@@ -324,32 +219,13 @@ function prepararExpressao(expr) {
 
 function atualizarPreview() {
   let expressao = display.textContent;
-  if (expressao === "" || expressao === "Erro") {
-    preview.textContent = "";
-    return;
-  }
+  if (expressao === "" || expressao === "Erro") { preview.textContent = ""; return; }
   let expressaoProcessada = prepararExpressao(expressao);
   try {
     let resultado = eval(expressaoProcessada);
-    if (resultado !== undefined && !Number.isNaN(resultado) && isFinite(resultado)) {
-      preview.textContent = "= " + formatarResultado(resultado);
-    } else {
-      preview.textContent = "";
-    }
-  } catch (e) {
-    preview.textContent = "";
-  }
-}
-
-function ajustarFonteVisor() {
-  let comprimento = display.textContent.length;
-  if (comprimento > 25) {
-    display.style.fontSize = "16px";
-  } else if (comprimento > 14) {
-    display.style.fontSize = "20px";
-  } else {
-    display.style.fontSize = "24px";
-  }
+    if (resultado !== undefined && !Number.isNaN(resultado) && isFinite(resultado)) { preview.textContent = "= " + formatarResultado(resultado); } 
+    else { preview.textContent = ""; }
+  } catch (e) { preview.textContent = ""; }
 }
 
 function equals() {
@@ -360,39 +236,24 @@ function equals() {
     let rawResult = eval(valorProcessado);
     display.textContent = formatarResultado(rawResult);
     preview.textContent = "";
-    ajustarFonteVisor();
-  } catch (e) {
-    syntaxError();
-  }
+  } catch (e) { syntaxError(); }
 }
 
-function clear() {
-  display.textContent = "";
-  preview.textContent = "";
-  ajustarFonteVisor();
-}
+function clear() { display.textContent = ""; preview.textContent = ""; }
 
 function apagarUm() {
-  if (display.textContent === "Erro") {
-    clear();
-    return;
-  }
+  if (display.textContent === "Erro") { clear(); return; }
   display.textContent = display.textContent.slice(0, -1);
   atualizarPreview();
-  ajustarFonteVisor();
 }
 
-/* Corrigido o bug interno da raiz quadrada */
 function squareRoot() {
   try {
     let valorProcessado = prepararExpressao(display.textContent);
     let result = eval(valorProcessado);
     display.textContent = formatarResultado(Math.sqrt(result));
     preview.textContent = "";
-    ajustarFonteVisor();
-  } catch (e) {
-    syntaxError();
-  }
+  } catch (e) { syntaxError(); }
 }
 </script>
 </body>
